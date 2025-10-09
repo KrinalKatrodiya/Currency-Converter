@@ -8,8 +8,8 @@ const msg  = document.querySelector(".msg")
 
 
 const updateExchangeRate = async () => { 
-    let amount = document.querySelector(".amount input"); 
-    let amtVal = amount.value;
+    let amount = document.querySelector(".amount input"); // getting the amount input box
+    let amtVal = amount.value; // getting the value of the amount input box which is entered by the user
 
     // If the user does not enter any value or enters a value less than 1 then put 1 as default value
     if (amtVal === "" || amtVal < 1) {
@@ -19,10 +19,10 @@ const updateExchangeRate = async () => {
 
     // URL to fetch exchange rate and converting the currency
     const URL = `${BASE_URL}/${fromCurr.value.toLowerCase()}.json`;
-    let response = await fetch(URL);
-    let data = await response.json();
+    let response = await fetch(URL); 
+    let data = await response.json(); // getting the data of response in json format
 
-    // Accessing the required exchange rate from the returned data
+    // Accessing the exchange rate of the selected currency from data fetched
     let rate = data[fromCurr.value.toLowerCase()][toCurr.value.toLowerCase()];
 
     // Calculating the final amount
@@ -45,16 +45,16 @@ for (let select of dropdowns) {
     }
     // update the flag when a different currency is selected
     select.addEventListener("change", (evt) => { 
-        updateFlag(evt.target); 
+        updateFlag(evt.target); // passing the select element to updateFlag function - where the event occurred
 });
 } 
 
 // Function to update flag based on the selected currency code
 const updateFlag = (element) => { 
-    let currCode = element.value; 
-    let countryCode = countryList[currCode]; 
-    let newSrc = `https://flagsapi.com/${countryCode}/flat/64.png`; 
-    let img = element.parentElement.querySelector("img"); 
+    let currCode = element.value; // getting the selected currency code 
+    let countryCode = countryList[currCode]; // getting the country code for the selected currency code from countryList object
+    let newSrc = `https://flagsapi.com/${countryCode}/flat/64.png`; // constructing the new img url 
+    let img = element.parentElement.querySelector("img"); // getting the img element of the particular dropdown
     img.src = newSrc; 
 }
 
@@ -63,7 +63,7 @@ btn.addEventListener("click", (evt) => {
     updateExchangeRate(); 
 });
 
-// Calling the updateExchangeRate function on window load
+// Calling the updateExchangeRate function when the window loads
 window.addEventListener("load", () => { 
     updateExchangeRate(); 
 })
